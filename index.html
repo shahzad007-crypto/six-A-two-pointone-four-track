@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GE-3 Listening Practice - Unit 6 Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --oman-maroon: #800000;
+            --oman-gold: #D4AF37;
+            --oman-grey: #f4f4f4;
+            --ielts-red: #dc2626;
+        }
+        
+        /* Security Controls */
+        body {
+            background-color: var(--oman-grey);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none; 
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+        
+        .main-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border-top: 10px solid var(--oman-maroon);
+        }
+
+        .header {
+            background: var(--oman-maroon);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f1f1f1;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1.2rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 700;
+            color: #555;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--oman-maroon);
+            border-bottom: 4px solid var(--oman-gold);
+        }
+
+        .content-panel {
+            display: none;
+            padding: 2.5rem;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .content-panel.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .instruction-box {
+            background: #fffdf5;
+            border-left: 5px solid var(--oman-gold);
+            padding: 1rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th { background-color: #f9f9f9; font-weight: bold; }
+
+        input[type="text"] {
+            border: none;
+            border-bottom: 2px solid #ccc;
+            padding: 4px 8px;
+            outline: none;
+            font-weight: bold;
+            color: var(--oman-maroon);
+            background: transparent;
+            width: 100%;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--oman-maroon);
+        }
+
+        .mcq-label {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .mcq-label:hover { background: #fafafa; }
+        .mcq-label input { margin-right: 12px; accent-color: var(--oman-maroon); }
+
+        .tf-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        select {
+            padding: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        /* Results Display Card */
+        #final-results-card {
+            display: none;
+            background: #fff;
+            padding: 3rem;
+            text-align: center;
+            border-bottom: 5px solid var(--oman-gold);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border: 12px solid var(--ielts-red);
+            border-radius: 50%;
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 2rem auto;
+            color: var(--ielts-red);
+            font-weight: 900;
+            font-size: 2.8rem;
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.2);
+            background-color: #fff;
+        }
+
+        .band-display {
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--oman-maroon);
+            line-height: 1;
+        }
+
+        .submit-btn {
+            background-color: var(--oman-maroon);
+            color: white;
+            padding: 1rem 4rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: 0.3s;
+            margin-top: 2rem;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+            background-color: #600000;
+        }
+        
+        .inline-input { width: 140px !important; display: inline-block; }
+        .q-row { margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.1rem; }
+    </style>
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" onpaste="return false;" oncut="return false;" onselectstart="return false;">
+
+    <div class="main-container">
+        <!-- Banner -->
+        <div class="header">
+            <div class="text-5xl mb-3">🇴🇲</div>
+            <h1 class="text-2xl font-bold tracking-widest uppercase">Listening Assessment - Unit 6</h1>
+            <p class="opacity-80">University of Technology and Applied Sciences</p>
+            <p class="mt-4 font-bold text-gold" style="color: var(--oman-gold);">Muhammad Shahzad_UTAS_Ibra _ 2025-2026</p>
+        </div>
+
+        <!-- Results Card -->
+        <div id="final-results-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Assessment Complete</h2>
+            
+            <div class="score-circle">
+                <span id="circle-score">0 / 25</span>
+            </div>
+
+            <div class="text-xl font-semibold mt-6 text-gray-700 uppercase tracking-widest">Estimated IELTS Band</div>
+            <div class="band-display" id="band-text">0.0</div>
+            
+            <p class="text-gray-500 my-6 italic">Answers are hidden to ensure test integrity.</p>
+            
+            <button onclick="location.reload()" class="bg-gray-100 px-8 py-3 rounded-lg font-bold text-gray-600 hover:bg-gray-200 transition">Restart Session</button>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div id="nav-container" class="nav-tabs">
+            <button class="tab-btn active" onclick="openPart(0)">SECTION 1</button>
+            <button class="tab-btn" onclick="openPart(1)">SECTION 2</button>
+            <button class="tab-btn" onclick="openPart(2)">SECTION 3</button>
+        </div>
+
+        <form id="exam-form">
+            <!-- SECTION 1 -->
+            <div id="part-0" class="content-panel active">
+                <h2 class="text-xl font-bold mb-4" style="color: var(--oman-maroon);">Questions 1–3: Multiple Choice</h2>
+                <div class="instruction-box">Choose the correct letter, A, B or C.</div>
+                
+                <div class="space-y-6">
+                    <div class="q-row">
+                        <p class="font-bold">1. Ana Fuentes believes that the most important principle of design is that a product must:</p>
+                        <label class="mcq-label"><input type="radio" name="q1" value="A"> A. be stylish and appealing.</label>
+                        <label class="mcq-label"><input type="radio" name="q1" value="B"> B. serve a useful function.</label>
+                        <label class="mcq-label"><input type="radio" name="q1" value="C"> C. be made of expensive materials.</label>
+                    </div>
+                    <div class="q-row">
+                        <p class="font-bold">2. What happened when Ana showed her first chair prototype to her professor?</p>
+                        <label class="mcq-label"><input type="radio" name="q2" value="A"> A. The professor praised the style.</label>
+                        <label class="mcq-label"><input type="radio" name="q2" value="B"> B. The professor told her it looked innovative.</label>
+                        <label class="mcq-label"><input type="radio" name="q2" value="C"> C. The chair broke immediately.</label>
+                    </div>
+                    <div class="q-row">
+                        <p class="font-bold">3. Why did Ana's friends have trouble using her second chair design?</p>
+                        <label class="mcq-label"><input type="radio" name="q3" value="A"> A. The chair was too small.</label>
+                        <label class="mcq-label"><input type="radio" name="q3" value="B"> B. They did not understand how it was used.</label>
+                        <label class="mcq-label"><input type="radio" name="q3" value="C"> C. It was made from unsustainable materials.</label>
+                    </div>
+                </div>
+
+                <h2 class="text-xl font-bold mt-10 mb-4" style="color: var(--oman-maroon);">Questions 4–6: Short Answer</h2>
+                <div class="instruction-box">Write NO MORE THAN ONE WORD AND/OR A NUMBER for each answer.</div>
+                <div class="space-y-4 text-lg">
+                    <p>4. How many weeks did Ana spend developing her first chair design? <input type="text" id="q4" class="inline-input"></p>
+                    <p>5. What is the name of the expert who says design should lead the user? <input type="text" id="q5" class="inline-input"></p>
+                    <p>6. Good design is bad if it is not clearly <input type="text" id="q6" class="inline-input"> to the user.</p>
+                </div>
+
+                <h2 class="text-xl font-bold mt-10 mb-4" style="color: var(--oman-maroon);">Questions 7–9: True / False</h2>
+                <div class="instruction-box">Write TRUE (T) or FALSE (F).</div>
+                <div class="space-y-4">
+                    <div class="tf-row"><span>7. Ana thinks that visual appearance is not important at all.</span><select id="q7"><option value="">-</option><option value="T">T</option><option value="F">F</option></select></div>
+                    <div class="tf-row"><span>8. The second chair design was described as innovative and unusual.</span><select id="q8"><option value="">-</option><option value="T">T</option><option value="F">F</option></select></div>
+                    <div class="tf-row"><span>9. A design is considered poor if it wastes resources during manufacture.</span><select id="q9"><option value="">-</option><option value="T">T</option><option value="F">F</option></select></div>
+                </div>
+            </div>
+
+            <!-- SECTION 2 -->
+            <div id="part-1" class="content-panel">
+                <h2 class="text-xl font-bold mb-4" style="color: var(--oman-maroon);">Questions 10–15: Table Completion</h2>
+                <div class="instruction-box">Write NO MORE THAN TWO WORDS OR A NUMBER for each answer.</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Design Element</th>
+                            <th>Explanation / Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Understandability</td><td>Designers should use a 10. <input type="text" id="q10"> for a push action.</td></tr>
+                        <tr><td>Sustainability</td><td>Products should be made from 11. <input type="text" id="q11"> materials.</td></tr>
+                        <tr><td>Durability</td><td>A product is poor if it 12. <input type="text" id="q12"> too easily.</td></tr>
+                        <tr><td>Visual Appeal</td><td>Ana believes products should still look 13. <input type="text" id="q13">.</td></tr>
+                        <tr><td>Philosophies</td><td>Ana's biggest influence is a designer named 14. <input type="text" id="q14">.</td></tr>
+                        <tr><td>Clients</td><td>Some clients believe 15. <input type="text" id="q15"> is as important as function.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- SECTION 3 -->
+            <div id="part-2" class="content-panel">
+                <h2 class="text-xl font-bold mb-4" style="color: var(--oman-maroon);">Questions 16–19: True / False / Not Given</h2>
+                <div class="instruction-box">Write TRUE (T), FALSE (F), or NOT GIVEN (NG).</div>
+                <div class="space-y-4">
+                    <div class="tf-row"><span>16. Ana's professor provided all the materials for the assignment.</span><select id="q16"><option value="">-</option><option value="T">T</option><option value="F">F</option><option value="NG">NG</option></select></div>
+                    <div class="tf-row"><span>17. One of Ana’s friends tried to sit on the chair while it was upside down.</span><select id="q17"><option value="">-</option><option value="T">T</option><option value="F">F</option><option value="NG">NG</option></select></div>
+                    <div class="tf-row"><span>18. Dieter Rams has visited the university campus to give lectures.</span><select id="q18"><option value="">-</option><option value="T">T</option><option value="F">F</option><option value="NG">NG</option></select></div>
+                    <div class="tf-row"><span>19. Ana focuses on environmental impact as her third priority.</span><select id="q19"><option value="">-</option><option value="T">T</option><option value="F">F</option><option value="NG">NG</option></select></div>
+                </div>
+
+                <h2 class="text-xl font-bold mt-10 mb-4" style="color: var(--oman-maroon);">Questions 20–25: Note Completion</h2>
+                <div class="instruction-box">Write NO MORE THAN ONE WORD OR A NUMBER.</div>
+                <div class="bg-gray-50 p-6 rounded border leading-loose italic">
+                    <h4 class="font-bold mb-4 text-center">THREE PRINCIPLES OF GOOD DESIGN</h4>
+                    Designers must focus on more than just style. Firstly, a product must help people do something better or less 20. <input type="text" id="q20" class="inline-input">. In Ana’s college assignment, she felt the first chair's failure was very 21. <input type="text" id="q21" class="inline-input">. Secondly, a product should show the user how to use it. If the design is not clear, it is bad design because it is not 22. <input type="text" id="q22" class="inline-input">.
+                    Thirdly, environmental 23. <input type="text" id="q23" class="inline-input"> is important. If a product breaks easily or uses materials that are not sustainable, it has a negative 24. <input type="text" id="q24" class="inline-input">. Ultimately, Ana is very 25. <input type="text" id="q25" class="inline-input"> to the idea that utility and purpose must come before beauty.
+                </div>
+
+                <div class="text-center mt-12">
+                    <button type="button" onclick="submitExam()" class="submit-btn uppercase tracking-widest">Finish & Submit Assessment</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Security logic
+        document.onkeydown = function(e) {
+            if (e.keyCode == 123 || (e.ctrlKey && (e.keyCode == 67 || e.keyCode == 86 || e.keyCode == 85 || e.keyCode == 73 || e.keyCode == 83 || e.keyCode == 65))) {
+                return false;
+            }
+        };
+
+        function openPart(idx) {
+            document.querySelectorAll('.content-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+            document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+            window.scrollTo(0,0);
+        }
+
+        const key = {
+            q1: "B", q2: "C", q3: "B",
+            q4: "5", q5: "Norman", q6: "communicated",
+            q7: "F", q8: "T", q9: "T",
+            q10: "sign", q11: "sustainable", q12: "breaks", q13: "attractive", q14: "Dieter Rams", q15: "appearance",
+            q16: "F", q17: "NG", q18: "NG", q19: "T",
+            q20: "difficult", q21: "obvious", q22: "intuitive", q23: "sustainability", q24: "impact", q25: "committed"
+        };
+
+        function calculateBand(s) {
+            if (s >= 24) return "9.0"; if (s >= 22) return "8.5"; if (s >= 20) return "8.0";
+            if (s >= 18) return "7.5"; if (s >= 16) return "7.0"; if (s >= 14) return "6.5";
+            if (s >= 12) return "6.0"; if (s >= 10) return "5.5"; if (s >= 8) return "5.0";
+            return "4.5";
+        }
+
+        function submitExam() {
+            let empty = 0;
+            for(let i=1; i<=25; i++) {
+                const radio = document.querySelector(`input[name="q${i}"]:checked`);
+                const el = document.getElementById('q'+i);
+                if (i <= 3) { if (!radio) empty++; }
+                else if (el && el.tagName === 'SELECT') { if (el.value === "") empty++; }
+                else if (el) { if (el.value.trim() === "") empty++; }
+            }
+
+            if(!confirm(empty > 0 ? `You have ${empty} unanswered questions. Submit anyway?` : "Confirm final submission?")) return;
+
+            let score = 0;
+            for(let i=1; i<=25; i++) {
+                let userVal = "";
+                const radio = document.querySelector(`input[name="q${i}"]:checked`);
+                const el = document.getElementById('q'+i);
+
+                if(radio) userVal = radio.value;
+                else if(el) userVal = el.value.trim().toLowerCase();
+
+                const correct = key['q'+i].toLowerCase();
+                
+                if(userVal === correct || (correct.length > 3 && userVal.includes(correct))) score++;
+            }
+            
+            // Hide form and nav
+            document.getElementById('exam-form').style.display = 'none';
+            document.getElementById('nav-container').style.display = 'none';
+            
+            // Show result
+            document.getElementById('circle-score').innerText = `${score} / 25`;
+            document.getElementById('band-text').innerText = calculateBand(score);
+            document.getElementById('final-results-card').style.display = 'block';
+            
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
